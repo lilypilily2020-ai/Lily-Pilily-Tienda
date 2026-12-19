@@ -1,0 +1,16 @@
+LILY PiLiLy - TIENDA DE AGENDAS 2027
+
+ARCHIVOS
+- index.html: página de la tienda y lógica de selección, cálculo y WhatsApp.
+- images/: fotografías de las seis agendas iniciales.
+
+PUBLICACIÓN
+Sube index.html y la carpeta images al repositorio GitHub. Después activa Settings > Pages > Deploy from a branch > main > /(root) > Save.
+
+AGREGAR MÁS AGENDAS
+En index.html busca const PRODUCTOS=[ y agrega una línea con este formato:
+{codigo:'A-007',nombre:'Nombre del diseño',imagen:'images/agenda-07.jpg'},
+Sube la nueva foto a la carpeta images con el nombre indicado. Puedes cambiar precio y envío en las constantes PRECIO y ENVIO del mismo archivo.
+
+WhatsApp configurado: +502 4007-4086
+Precio inicial: Q100 por agenda; envío Q35 por pedido.

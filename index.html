@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f43fc1"><title>Agendas 2027 | Lily PiLiLy</title>
+<style>
+:root{--pink:#f43fc1;--navy:#01325b;--lime:#d4da0b;--cream:#fff9f0;--teal:#01b3b2}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--navy);font-family:system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1050px;margin:auto;padding:18px}.hero{background:var(--navy);color:white;border-radius:20px;padding:28px 22px;margin:8px 0 22px}.eyebrow{color:var(--lime);font-weight:800;letter-spacing:.12em;font-size:.8rem}.hero h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:8px 0}.hero p{margin:8px 0 0;max-width:620px}.notice{background:#fff;padding:13px 16px;border-radius:12px;margin:14px 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.product{background:#fff;border:2px solid transparent;border-radius:16px;padding:12px;box-shadow:0 3px 14px #01325b12;display:flex;flex-direction:column;gap:9px}.product.selected{border-color:var(--pink);box-shadow:0 0 0 2px #f43fc133}.product img{width:100%;height:260px;object-fit:contain;background:#f7f3f8;border-radius:10px}.product h3{margin:0;font-size:1rem}.product small{color:#456}.choose{display:flex;align-items:center;gap:9px;margin-top:auto;font-weight:700}.choose input{width:22px;height:22px;accent-color:var(--pink)}.summary{position:sticky;bottom:10px;background:white;border:1px solid #eadfea;border-radius:16px;padding:16px;margin:22px 0;box-shadow:0 5px 22px #01325b20}.line{display:flex;justify-content:space-between;gap:12px;margin:5px 0}.total{font-size:1.3rem;font-weight:900;border-top:1px solid #ddd;padding-top:9px;margin-top:9px}.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--pink);color:white;font-size:1rem;font-weight:800;padding:14px;margin-top:12px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:.82rem;color:#526}.footer{text-align:center;font-size:.82rem;padding:10px 0 30px;color:#456}
+</style></head><body><main class="wrap">
+<header class="hero"><div class="eyebrow">LILY PiLiLy · HECHOS PARA CONSENTIRTE</div><h1>Encuentra tu agenda 2027</h1><p>Elige tus diseños favoritos y prepara tu pedido directamente por WhatsApp.</p></header>
+<div class="notice"><b>Q100</b> cada agenda · <b>Q35</b> de envío por pedido a toda Guatemala.</div>
+<section id="catalogo" class="grid" aria-label="Catálogo de agendas"></section>
+<section class="summary" aria-live="polite"><div class="line"><span>Agendas seleccionadas</span><b id="cantidad">0</b></div><div class="line"><span>Subtotal</span><b id="subtotal">Q0</b></div><div class="line"><span>Envío</span><b id="envio">Q0</b></div><div class="line total"><span>Total</span><span id="total">Q0</span></div><button id="pedido" class="btn" disabled>Preparar pedido por WhatsApp</button><div class="hint">El envío se cobra una sola vez por pedido. Confirmaremos disponibilidad antes del despacho.</div></section>
+<div class="footer">Lily PiLiLy · Guatemala</div></main>
+<script>
+// Para agregar agendas: duplica un objeto en PRODUCTOS, cambia codigo, nombre e imagen.
+const PRODUCTOS=[
+{codigo:'A-001',nombre:'Hello Kitty',imagen:'images/agenda-01.jpg'},
+{codigo:'A-002',nombre:'Stitch',imagen:'images/agenda-02.jpg'},
+{codigo:'A-003',nombre:'Hello Cosmos',imagen:'images/agenda-03.jpg'},
+{codigo:'A-004',nombre:'Mickey',imagen:'images/agenda-04.jpg'},
+{codigo:'A-005',nombre:'Precious Moments',imagen:'images/agenda-05.jpg'},
+{codigo:'A-006',nombre:'Flores',imagen:'images/agenda-06.jpg'}
+];
+const PRECIO=100, ENVIO=35, WHATSAPP='50240074086';
+const seleccion=new Set();const catalogo=document.getElementById('catalogo');
+PRODUCTOS.forEach(p=>{const card=document.createElement('article');card.className='product';card.innerHTML=`<img src="${p.imagen}" alt="Agenda ${p.nombre}" loading="lazy"><h3>${p.nombre}</h3><small>Código ${p.codigo} · Q${PRECIO}</small><label class="choose"><input type="checkbox" value="${p.codigo}"> Seleccionar agenda</label>`;const check=card.querySelector('input');check.addEventListener('change',()=>{if(check.checked)seleccion.add(p.codigo);else seleccion.delete(p.codigo);card.classList.toggle('selected',check.checked);actualizar()});catalogo.appendChild(card)});
+function actualizar(){const n=seleccion.size,sub=n*PRECIO,env=n?ENVIO:0;document.getElementById('cantidad').textContent=n;document.getElementById('subtotal').textContent='Q'+sub;document.getElementById('envio').textContent='Q'+env;document.getElementById('total').textContent='Q'+(sub+env);document.getElementById('pedido').disabled=!n}
+document.getElementById('pedido').addEventListener('click',()=>{const elegidos=PRODUCTOS.filter(p=>seleccion.has(p.codigo));if(!elegidos.length)return;const subtotal=elegidos.length*PRECIO,total=subtotal+ENVIO;const detalle=elegidos.map(p=>`• ${p.codigo} - ${p.nombre}: Q${PRECIO}`).join('\n');const mensaje=`Hola, Lily PiLiLy 🌸 Quiero realizar este pedido de agendas 2027:\n\n${detalle}\n\nCantidad: ${elegidos.length}\nSubtotal: Q${subtotal}\nEnvío: Q${ENVIO}\nTOTAL: Q${total}\n\n¿Me confirman disponibilidad, por favor?`;const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(mensaje);window.location.href=url;});
+</script></body></html>
